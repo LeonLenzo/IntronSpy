@@ -1,0 +1,43 @@
+# ── Input ─────────────────────────────────────────────────────────────────────
+# Directories containing *genomic.fna and genomic.gff
+GENOME_DIR_1 = GCA_900231935.2
+GENOME_DIR_2 = GCA_900232045.3
+
+# ── Output ────────────────────────────────────────────────────────────────────
+# Shared BLAST output dir (reused across runs if params unchanged)
+BLAST_DIR = blast_output
+# Marker scan runs are written to timestamped subdirs here
+RUNS_DIR  = runs
+
+# ── Performance ───────────────────────────────────────────────────────────────
+# Worker processes for parallel alignment scanning (recommended: nproc - 4)
+WORKERS = 16
+
+# ── BLAST ─────────────────────────────────────────────────────────────────────
+# Identity range (%) for orthologue filtering
+BLAST_MIN_IDENTITY = 80
+BLAST_MAX_IDENTITY = 97
+# Minimum query coverage (%)
+BLAST_MIN_QCOV     = 80
+# Number of threads for blastn
+BLAST_THREADS      = 4
+
+# ── Primer design ─────────────────────────────────────────────────────────────
+# Primer length range (bp)
+PRIMER_MIN_LEN = 18
+PRIMER_MAX_LEN = 25
+# Target melting temperature (°C, nearest-neighbour, 50mM Na+, 250nM oligo)
+PRIMER_TARGET_TM = 60.0
+# Maximum mismatches allowed in each primer (0 = perfect match required)
+PRIMER_MAX_MISMATCHES = 1
+
+# ── Intron/core region ────────────────────────────────────────────────────────
+# Divergent core size range (bp)
+CORE_MIN_BP = 70
+CORE_MAX_BP = 150
+# Maximum % identity in core to be called divergent
+CORE_MAX_IDENTITY = 85
+
+# ── Locus ─────────────────────────────────────────────────────────────────────
+# Minimum total locus size: primer_L + core + primer_R (bp)
+LOCUS_MIN_BP = 180

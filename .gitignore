@@ -1,0 +1,15 @@
+# Genome input directories
+GCA_*/
+
+# BLAST outputs
+blast_output/
+
+# Marker scan runs
+runs/
+
+# Intermediate gene FASTAs
+*_genes.fasta
+
+# Python cache
+__pycache__/
+*.pyc
